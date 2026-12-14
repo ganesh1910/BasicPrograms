@@ -1,5 +1,6 @@
 package com.gk.koltin
 
+// Binary search only apply on the sorted array
  fun main() {
     val array = arrayOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
     val index = binarySearch1(array, target = 1)

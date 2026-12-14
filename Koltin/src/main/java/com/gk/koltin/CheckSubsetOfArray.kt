@@ -1,5 +1,6 @@
 package com.gk.koltin
 
+// Time Complexity - O(n) Space Complexity - O(n)
 fun isSubset(arr1: Array<Int>, arr2: Array<Int>): Boolean {
     val set1 = arr1.toHashSet()
 

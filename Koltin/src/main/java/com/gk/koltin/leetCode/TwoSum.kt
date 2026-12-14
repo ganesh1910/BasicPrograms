@@ -1,5 +1,7 @@
 package com.gk.koltin.leetCode
 
+import kotlin.math.abs
+
 /*
 You are given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
 You may assume that each input would have exactly one solution, and you may not use the same element twice.
@@ -25,7 +27,7 @@ Output: [0,1]
 private fun twoSum(nums: IntArray, target: Int): IntArray {
     val map = mutableMapOf<Int, Int>()
     for (i in nums.indices) {
-        val complement = target - nums[i] // check the target - current value to get the complement
+        val complement = abs(target - nums[i]) // check the target - current value to get the complement
         if (map.containsKey(complement)) {
 //            println("$i ${map[complement]}")
             return intArrayOf(map[complement]!!, i)
@@ -35,9 +37,27 @@ private fun twoSum(nums: IntArray, target: Int): IntArray {
     return intArrayOf()
 }
 
+private fun twoSum2(nums: IntArray, target: Int): IntArray {
+    val map = mutableMapOf<Int, Int>()
+    nums.forEachIndexed { index, num ->
+       map[abs(target - num)]?.let { complementIndex ->
+         return intArrayOf(complementIndex, index)
+       }
+        map[num] = index
+    }
+    return intArrayOf()
+}
+
 fun main() {
     val array = intArrayOf(3,3,1,1)
     val result = twoSum(array, 6)
-    println("Sum ${result.contentToString()}")
+    val result2 = twoSum2(array, 6)
+    println("Sum ${result.contentToString()}, with lambda = ${result2.contentToString()}")
+
+
+    val array2 = intArrayOf(9,6,5,3,1,8,6)
+    val result3 = twoSum(array2, 17)
+    val result4 = twoSum2(array2, 17)
+    println("Sum ${result3.contentToString()}, with lambda = ${result4.contentToString()}")
 }
 

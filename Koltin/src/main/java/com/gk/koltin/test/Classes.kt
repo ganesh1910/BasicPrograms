@@ -25,4 +25,9 @@ class Employee(override val name: String) : Person() {
     override fun printName() {
         println("Employee name is $name")
     }
+
+    companion object {
+        @JvmStatic
+        fun create(): Employee = Employee("Ganesh")
+    }
 }

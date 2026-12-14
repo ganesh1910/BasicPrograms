@@ -1,5 +1,7 @@
 package com.gk.koltin
 
+
+// Time Complexity - O(n) Space Complexity - O(1)
 private fun isPrime(num: Int): Boolean {
     if (num <= 1) return false
     for(i in 2 until num){

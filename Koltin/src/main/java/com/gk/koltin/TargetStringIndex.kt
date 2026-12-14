@@ -1,7 +1,7 @@
 package com.gk.koltin
 
 fun main() {
-    val str = "luckbad"
+    val str = "badluckbad"
     val target = "bad"
     val index = str.indexOf(target)
     println("$index")
@@ -19,6 +19,7 @@ private fun indexOfTarget(str: String, target: String): Int {
     return -1
 }
 
+// Time Complexity O(n) and Space Complexity O(1)
 private fun indexOfTarget2(str: String, target: String): Int {
     if (str.length <= target.length) return -1
     for(i in 0..str.length) {
