@@ -11,8 +11,8 @@ private fun findMissingNumber(arr: Array<Int>, n: Int): Int {
 }
 
 fun main() {
-    val arr = arrayOf(1, 2, 3, 4, 5)
-    val missingNumber = findMissingNumber(arr, 6)
+    val arr = arrayOf(1, 2, 4, 5)
+    val missingNumber = findMissingNumber(arr, 5)
     println("Missing number is $missingNumber")
 
     val result = findMissingNumber(intArrayOf(15, 16, 17, 19, 20))
@@ -21,9 +21,16 @@ fun main() {
 
 // Time complexity: O(n) & Space complexity: O(1)
 fun findMissingNumber(arr: IntArray): Int {
-    val n = arr.size + 1
-    val totalSum = n * (n + 1) / 2
-    val arrSum = arr.sum()
-    return totalSum - arrSum
+    val n = arr.size
+    val actual = ((arr.first() + arr.last())* (n + 1)) / 2
+    val expected = arr.sum()
+    return actual - expected
+
+   /* var result = arr.size
+
+    for (i in arr.indices){
+        result = result xor i xor arr[i]
+    }
+    return result*/
 }
 

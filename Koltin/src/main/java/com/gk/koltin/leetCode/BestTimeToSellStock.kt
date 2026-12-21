@@ -4,13 +4,13 @@ import kotlin.math.max
 
 // Time complexity: O(n) and Space Complexity: O(1)
 fun maxProfit(prices: Array<Int>): Int {
-    var sellPrice = prices[0]
+    var minPrice = prices[0]
     var profit = 0
     for (price in prices) {
-        if (price < sellPrice) {
-            sellPrice = price
+        if (price < minPrice) {
+            minPrice = price
         } else {
-            val maxProfit = price - sellPrice
+            val maxProfit = price - minPrice
             profit = if (maxProfit > profit) maxProfit else profit
         }
     }
@@ -19,13 +19,13 @@ fun maxProfit(prices: Array<Int>): Int {
 
 // Time complexity: O(n) and Space Complexity: O(1)
 fun maxProfit2(prices: Array<Int>): Int {
-    var sellPrice = prices[0]
+    var minPrice = prices[0]
     return prices.fold(0) { profit, price ->
-        if (price < sellPrice) {
-            sellPrice = price
+        if (price < minPrice) {
+            minPrice = price
             profit
         } else {
-            max(profit, price - sellPrice)
+            max(profit, price - minPrice)
         }
     }
 }

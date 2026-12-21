@@ -7,6 +7,7 @@ fun main() {
     arrayOf("A", "b", "F", "G", "K", "G", "a").duplicateNumbersWithoutNested()
 }
 
+// Time Complexity: O(n) Space Complexity: O(n)
 private fun <T> Array<T>.duplicateNumbersWithoutNested() {
     val seen = mutableListOf<T>()
     val duplicates = mutableListOf<T>()
@@ -22,6 +23,7 @@ private fun <T> Array<T>.duplicateNumbersWithoutNested() {
     println(duplicates.toString())
 }
 
+// Time Complexity: O(n) Space Complexity: O(n)
 private fun Array<String>.duplicateCharactersWithoutNested() {
     val temp = mutableListOf<String>()
     val temp2 = mutableListOf<String>()
@@ -37,16 +39,7 @@ private fun Array<String>.duplicateCharactersWithoutNested() {
     println(result)
 }
 
-data class MyDate(val day: Int, val month:Int, val year:Int): Comparable<MyDate> {
-    override fun compareTo(other: MyDate): Int {
-        return when {
-            year != other.year -> year - other.year
-            month != other.month -> month - other.month
-            else -> day - other.day
-        }
-    }
-}
-
+// Time Complexity: O(n2) Space Complexity: O(n)
 private fun Array<Int>.printDuplicate() {
     val set = mutableListOf<Int>()
     for (i in indices) {
@@ -60,11 +53,13 @@ private fun Array<Int>.printDuplicate() {
     println(set)
 }
 
+// Time Complexity: O(n) Space Complexity: O(n)
 private fun Array<Int>.printDuplicate2() {
     val duplicates = this.groupingBy { it }.eachCount().filter { it.value > 1 }.keys
     println("Grouping $duplicates")
 }
 
+// Time Complexity: O(n) Space Complexity: O(n)
 private fun removeDuplicates(num :List<Int>): List<Int> {
     return num.distinct()
 }

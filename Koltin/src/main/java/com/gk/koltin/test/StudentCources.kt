@@ -40,3 +40,13 @@ data class Course(
     val name: String,
     val isPaid: Boolean
 )
+
+data class MyDate(val day: Int, val month:Int, val year:Int): Comparable<MyDate> {
+    override fun compareTo(other: MyDate): Int {
+        return when {
+            year != other.year -> year - other.year
+            month != other.month -> month - other.month
+            else -> day - other.day
+        }
+    }
+}

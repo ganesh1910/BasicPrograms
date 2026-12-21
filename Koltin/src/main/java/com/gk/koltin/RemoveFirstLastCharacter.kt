@@ -15,6 +15,7 @@ private fun String.removeUsingDrop() {
     println(this.drop(1).dropLast(1))
 }
 
+//
 private fun String.removeUsingFor() {
     var temp = ""
     for (i in indices) {

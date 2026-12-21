@@ -15,8 +15,7 @@ fun maxProduct2(arr: Array<Int>): Int {
 
         arr.forEach { num ->
             if (num > maxInt) {
-                maxInt2 = maxInt
-                maxInt = num
+                maxInt2 = maxInt.also { maxInt = num }
             } else if (num > maxInt2) {
                 maxInt2 = num
             }

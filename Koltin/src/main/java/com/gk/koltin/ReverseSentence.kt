@@ -5,7 +5,7 @@ private fun String.reversSentence(): String {
     return this.split(" ").reversed().joinToString(" ")
 }
 
-// Time complexity O(n) - Space complexity O(n)
+// Time complexity O(n2) - Space complexity O(n)
 private fun reverseSentence(sentence: String): String {
     val listString = sentence.split(" ")
     var reverseSentence = ""

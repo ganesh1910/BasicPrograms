@@ -1,8 +1,6 @@
 package com.gk.koltin
 
 // Time complexity: O(n2) and Space Complexity: O(1)
-
-
 fun expandAroundCenter(s: String, left: Int, right: Int): Int {
     var l = left
     var r = right
@@ -32,9 +30,45 @@ fun longestPalindrome(s: String): String {
     return s.substring(start, end + 1)
 }
 
+fun longestPalindromeSimple(str:String): String {
+    var start = 0
+    var end = 0
+    val len = str.length
+    for (index in str.indices) {
+        var left = index
+        var right = index
+       /* while(left >=0 && ch == str[left]){
+            left--
+        }
+        while (right<len && ch == str[right]) {
+            right++
+        }
+        while (left>=0 && right < len) {
+            if (str[left]!=str[right]){
+                break
+            }
+            left--
+            right++
+        }*/
+
+        // simple
+        while (left >= 0 && right < len && str[left] == str[right]) {
+            left--
+            right++
+        }
+        left++
+
+        while (end-start < right-left){
+            end = right
+            start = left
+        }
+    }
+    return str.substring(start, end)
+}
+
 fun main() {
     val input1 = "babad"
-    println("Longest palindrome in '$input1': ${longestPalindrome(input1)}") // Output: "bab" or "aba"
+    println("Longest palindrome in '$input1': ${longestPalindromeSimple(input1)}") // Output: "bab" or "aba"
 
     val input2 = "cbbd"
     println("Longest palindrome in '$input2': ${longestPalindrome(input2)}") // Output: "bb"
